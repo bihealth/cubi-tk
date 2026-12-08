@@ -34,18 +34,17 @@ class CreateLandingZoneCommand:
         )
 
         parser.add_argument(
-            "--dry-run",
-            "-n",
-            default=False,
-            action="store_true",
-            help="Perform a dry run, i.e., don't change anything only display change, implies '--show-diff'.",
-        )
-
-        parser.add_argument(
             "--format",
             dest="format_string",
             default=None,
             help="Format string for printing, e.g. %%(uuid)s",
+        )
+
+        parser.add_argument(
+            "--title",
+            dest="title_string",
+            default="",
+            help="Title suffix of the landing zone",
         )
 
     @classmethod
@@ -66,7 +65,7 @@ class CreateLandingZoneCommand:
         if existing_lzs and self.args.unless_exists:
             lz = existing_lzs[-1]
         else:
-            lz = sodar_api.post_landingzone_create()
+            lz = sodar_api.post_landingzone_create(title=self.args.title_string)
             if lz is None:
                 return 1
 
